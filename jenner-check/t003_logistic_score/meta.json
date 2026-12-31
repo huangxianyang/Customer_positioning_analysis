@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_logistic_score",
+  "source_file": "sas_code.sas",
+  "source_blob_sha": "e9fdcb47e0663d6ed0ab281c956806eb92e540fc",
+  "source_commit": "7383518903124be3371f422775c5a559ac691349",
+  "notes": "Step 10 model: PROC LOGISTIC with CLASS, CTABLE, OUTMODEL, SCORE via INMODEL with PRIOREVENT, and the %f_i macro, on generated rows standing in for train_std and valid_std."
+}

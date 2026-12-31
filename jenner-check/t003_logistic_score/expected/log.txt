@@ -1,0 +1,80 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* generated rows standing in for train_std and valid_std; the model, score and %f_i steps are sas_code.sas step10 */
+5          data train_std valid_std;
+6             length CHANNEL_PRE $1 F_WEB $1 GENDER $1;
+7             do k=1 to 90;
+8                AUM_6=round(4+3*ranuni(12345),0.001);
+9                AGE=round(1.4+0.4*ranuni(12345),0.001);
+10               DOB=round(3+0.6*ranuni(12345),0.001);
+11               GAP_FIANCE_6=round(10*ranuni(12345),0.01);
+12               CHANNEL_PRE=put(floor(3*ranuni(12345)),1.);
+13               F_WEB=put(floor(2*ranuni(12345)),1.);
+14               GENDER=put(floor(2*ranuni(12345)),1.);
+15               p=1/(1+exp(-(-3+0.5*(AUM_6-5.5)+1.5*(AGE-1.6)+0.8*(F_WEB='1')+0.6*(CHANNEL_PRE='1'))));
+16               TARGET=(ranuni(12345)<p+0.1);
+17               if k<=60 then output train_std; else output valid_std;
+18            end;
+19            drop k p;
+20         run;
+
+NOTE: The data set WORK.TRAIN_STD has 60 observations and 8 variables.
+NOTE: The data set WORK.VALID_STD has 30 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         %let var2=AUM_6  CHANNEL_PRE  AGE  GAP_FIANCE_6  F_WEB  DOB  GENDER;
+23
+24         proc logistic data=train_std outmodel=fin_model;
+25         	 class CHANNEL_PRE F_WEB GENDER;
+26         	 model target(event='1')=&var2
+27         		/pprob=0.33 ctable;
+28         	 score out=train_score;
+29         run;
+NOTE: The data set WORK.TRAIN_SCORE has 60 observations and 12 variables.
+NOTE: PROC LOGISTIC is modeling the probability that TARGET=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: The data set WORK.FIN_MODEL has 154 observations and 19 variables.
+NOTE: There were 60 observations read from the data set WORK.TRAIN_STD.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+30
+31         proc logistic inmodel=fin_model;
+32             score data=valid_std out=valid_score
+33         	 priorevent=0.33;
+34         run;
+NOTE: The data set WORK.VALID_SCORE has 30 observations and 12 variables.
+NOTE: PROC LOGISTIC scored 1 SCORE statement(s) from INMODEL=fin_model without refitting.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35
+36         %macro f_i(data);
+37         proc freq data=&data;
+38            table f_target*i_target;
+39         run;
+40         %mend;
+41         %f_i(train_score);
+NOTE: There were 60 observations read from the data set WORK.TRAIN_SCORE.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42         %f_i(valid_score);
+NOTE: There were 30 observations read from the data set WORK.VALID_SCORE.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

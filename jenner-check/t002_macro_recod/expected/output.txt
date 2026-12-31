@@ -1,0 +1,10 @@
+                                                   The Jenner System             09:27 Thursday, December 31, 2026     1
+
+                              Obs    GENDER          CHANNEL_PRE     F_WEB    F_VIP    AGE
+
+                               1                1               0       1        0      40
+                               2                0               1       0        1      44
+                               3     .                          2       1        1      52
+                               4                1               1       0        0      31
+                               5                0               0       1        0      67
+

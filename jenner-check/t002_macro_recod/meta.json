@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_recod",
+  "source_file": "sas_code.sas",
+  "source_blob_sha": "e9fdcb47e0663d6ed0ab281c956806eb92e540fc",
+  "source_commit": "7383518903124be3371f422775c5a559ac691349",
+  "notes": "The %recod macro verbatim, called on 5 sample rows standing in for fin_train."
+}
