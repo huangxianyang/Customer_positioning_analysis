@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-31T09:30:00Z",
+  "_captured_run_id": "r_e84febd6db114ef18a37093ec1644e00",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.FIN_TRAIN has 5 observations and 5 variables.",
+    "NOTE: There were 5 observations read from the data set WORK.FIN_TRAIN.",
+    "NOTE: The data set WORK.FINANCE_TRAIN_REC has 5 observations and 5 variables.",
+    "NOTE: There were 5 observations read from the data set WORK.FINANCE_TRAIN_REC."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,58 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample rows standing in for fin_train; the %recod macro is sas_code.sas step5 */
+5          data fin_train;
+6             length GENDER $12 CHANNEL_PRE $12 F_WEB $3 F_VIP $3 AGE 8;
+7             input GENDER $ CHANNEL_PRE $ F_WEB $ F_VIP $ AGE;
+8          datalines;
+14         ;
+15         run;
+
+NOTE: The data set WORK.FIN_TRAIN has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17         %macro recod(in_data,out_data);
+18         data &out_data(drop=i);
+19          	set &in_data;
+20         	array cha{*}_character_;
+21         	do i=1 to dim(cha);
+22         	   if cha{i}='YES' then cha{i}=1;
+23         	      else if cha{i}='YE' then cha{i}=1;
+24         	      else if cha{i}='NO' then cha{i}=0;
+25         		  else if cha{i}='男性' then cha{i}=1;
+26         		  else if cha{i}='女性' then cha{i}=0;
+27         		  else if cha{i}='未知' then cha{i}='.';
+28         		  else if cha{i}='柜面' then cha{i}=0;
+29         		  else if cha{i}='网银' then cha{i}=1;
+30         		  else if cha{i}='手机银行' then cha{i}=2;
+31         		  else if cha{i}=' ' then cha{i}='.';
+32         	end;
+33         run;
+34         %mend;
+35
+36         %recod(fin_train,finance_train_rec);
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+
+NOTE: There were 5 observations read from the data set WORK.FIN_TRAIN.
+NOTE: The data set WORK.FINANCE_TRAIN_REC has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         proc print data=finance_train_rec;
+39         run;
+
+NOTE: There were 5 observations read from the data set WORK.FINANCE_TRAIN_REC.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

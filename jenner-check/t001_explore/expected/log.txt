@@ -1,0 +1,50 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample rows with the column names of bank_data.csv; the exploration steps are sas_code.sas */
+5          data finance;
+6             length CUST_ID 8 GENDER $12 CHANNEL_PRE $12 F_VIP $3 F_WEB $3 AGE 8 AUM_3 8 AUM_6 8 TARGET 8;
+7             infile datalines dsd truncover;
+8             input CUST_ID GENDER $ CHANNEL_PRE $ F_VIP $ F_WEB $ AGE AUM_3 AUM_6 TARGET;
+9          datalines;
+20         ;
+21         run;
+
+NOTE: The data set WORK.FINANCE has 10 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+22
+23         %let var=AGE AUM_3 AUM_6 TARGET;
+24         %let char=CHANNEL_PRE F_VIP F_WEB GENDER;
+25
+26         proc contents data=finance;run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27         /*数值型--描述统计*/
+28         proc means data=finance n nmiss mean median min max;
+29              var &var;
+30         run;
+NOTE: There were 10 observations read from the data set WORK.FINANCE.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31         /*字符型--描述统计*/
+32         proc freq data=finance;
+33            table &char
+34         	/plots(only)=freqplot;
+35         run;
+NOTE: There were 10 observations read from the data set WORK.FINANCE.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-31T09:30:00Z",
+  "_captured_run_id": "r_1795ec4fbbcd4df0b8e7b3589b0b9b14",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TRAIN_STD has 60 observations and 8 variables.",
+    "NOTE: The data set WORK.VALID_STD has 30 observations and 8 variables.",
+    "NOTE: The data set WORK.TRAIN_SCORE has 60 observations and 12 variables.",
+    "NOTE: The data set WORK.FIN_MODEL has 154 observations and 19 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,84 @@
+                                                   The Jenner System             09:27 Thursday, December 31, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.FINANCE           Observations          10
+                          Member Type          DATA                   Variables             9
+                          Engine               PARQUET                Indexes               0
+                          Created              12/31/2026 09:27:04    Observation Length    72
+                          Last Modified        12/31/2026 09:27:04    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    113
+Filename            /tmp/work/r_c29c3c54f30e4c2693e3364f24c29519/work/81d8da47-730a-4ece-8675-35b40ca80828/finance.parqu
+                    et
+Release Created     1.5.150
+Host Created        LINUX
+Inode Number        2191452
+Access Permission   rw-r--r--
+File Size (bytes)   7115
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                            #    Variable       Type    Len
+
+                                            6    AGE            Num       8
+                                            7    AUM_3          Num       8
+                                            8    AUM_6          Num       8
+                                            3    CHANNEL_PRE    Char     12
+                                            1    CUST_ID        Num       8
+                                            4    F_VIP          Char      3
+                                            5    F_WEB          Char      3
+                                            2    GENDER         Char     12
+                                            9    TARGET         Num       8
+
+                                                   The Jenner System             09:27 Thursday, December 31, 2026     2
+
+                                                  The MEANS Procedure
+
+                                      N
+                 Variable     N    Miss            Mean          Median         Minimum         Maximum
+                 --------------------------------------------------------------------------------------
+                 AGE         10       0      46.3000000      44.5000000      29.0000000      67.0000000
+                 AUM_3        8       2       171027.08        80098.62         1520.50       610000.40
+                 AUM_6        9       1       135210.97        48418.43         3900.80       598000.10
+                 TARGET      10       0       0.4000000               0               0       1.0000000
+                 --------------------------------------------------------------------------------------
+
+                                                   The Jenner System             09:27 Thursday, December 31, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            CHANNEL_PRE    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            手机银行                  3       30.00             3        30.00
+                            柜面                    4       40.00             7        70.00
+                            网银                    3       30.00            10       100.00
+
+                                                                 Cumulative    Cumulative
+                               F_VIP    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               NO              6       60.00             6        60.00
+                               YES             4       40.00            10       100.00
+
+                                                                 Cumulative    Cumulative
+                               F_WEB    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               NO              4       40.00             4        40.00
+                               YES             6       60.00            10       100.00
+
+                                                                 Cumulative    Cumulative
+                              GENDER    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              女性               4       40.00             4        40.00
+                              未知               1       10.00             5        50.00
+                              男性               5       50.00            10       100.00
